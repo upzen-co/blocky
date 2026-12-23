@@ -5,15 +5,14 @@
 !   To pause a rule, prefix it with "!".
 
 ! ---- X: home feed only (posts, profiles, search and pinned lists keep working) ----
-! Stop X downloading the "For you" feed.
-||api.x.com/graphql/*/HomeTimeline
-! Stop X downloading the "Following" feed.
-||api.x.com/graphql/*/HomeLatestTimeline
-! Same for "For you", at the second address X sometimes uses instead.
-||x.com/i/api/graphql/*/HomeTimeline
-! Same for "Following", at the second address.
-||x.com/i/api/graphql/*/HomeLatestTimeline
-! Backup for the four rules above, in case X changes those addresses:
+! Answer X's "For you" and "Following" requests with an empty feed. The posts never download, and X keeps its tabs instead of showing "Something went wrong".
+x.com##+js(trusted-prevent-fetch, /\/graphql\/[^\/]+\/Home[A-Za-z]*Timeline/, '{"data":{"home_timeline":{"__typename":"Timeline","id":"blocky-for-you","home_timeline_urt":{"__typename":"TimelineTimeline","id":"blocky-for-you-urt","instructions":[{"__typename":"TimelineAddEntries","entries":[]},{"__typename":"TimelineTerminateTimeline","direction":"Top"},{"__typename":"TimelineTerminateTimeline","direction":"Bottom"}],"response_objects":null}},"home_latest_timeline":{"__typename":"Timeline","id":"blocky-following","home_timeline_urt":{"__typename":"TimelineTimeline","id":"blocky-following-urt","instructions":[{"__typename":"TimelineAddEntries","entries":[]},{"__typename":"TimelineTerminateTimeline","direction":"Top"},{"__typename":"TimelineTerminateTimeline","direction":"Bottom"}],"response_objects":null}}}}', '{"headers":{"content-type":"application/json"}}')
+! Switched off: these block the same requests outright, which makes X replace the whole page (tabs included) with an error. Only use them if the rule above stops working.
+! ||api.x.com/graphql/*/HomeTimeline
+! ||api.x.com/graphql/*/HomeLatestTimeline
+! ||x.com/i/api/graphql/*/HomeTimeline
+! ||x.com/i/api/graphql/*/HomeLatestTimeline
+! Backup, in case X changes how it requests those feeds:
 ! Hide the feed while the "For you" tab is open, so there is nothing to scroll by default.
 x.com##main:has([role="tab"][data-pinned-timeline="for-you"][aria-selected="true"]) ul:has(> li[data-index])
 ! Hide the feed while the "Following" tab is open, for the same reason.
