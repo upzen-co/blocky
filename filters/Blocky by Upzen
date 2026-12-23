@@ -4,23 +4,33 @@
 !   the X / YouTube / Reddit / Facebook apps. No timed reveal: things stay hidden.
 !   To pause a rule, prefix it with "!".
 
-! ---- X: Spaces / live ("Live" cards at the top of and inside the feed) ----
-x.com##[data-testid="cellInnerDiv"]:has(a[href*="/i/spaces/"])
-x.com##[data-testid="cellInnerDiv"]:has(a[href*="/i/broadcasts/"])
-! The swipeable "LIVE" pill strip at the top of the home feed (mobile site)
-x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label*="is hosting"])
-x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label^="Broadcast,"])
-x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label^="Space,"])
-x.com##[data-testid="placementTracking"]:has(button[aria-label*="is hosting"])
-x.com##[data-testid="placementTracking"]:has(button[aria-label^="Broadcast,"])
-x.com##[data-testid="placementTracking"]:has(button[aria-label^="Space,"])
+! ---- X: Spaces / live (new X web app, December 2026) ----
+! The "LIVE" strip at the top of the home feed
+x.com##header[data-page-header] :is([class~="group/carousel"], [class~="group/slides"]):has(a:is([href^="/i/broadcasts/"], [href^="/i/spaces/"]))
+! Live cards inside the feed (also hides posts that link to a Space or broadcast)
+x.com##li[data-index]:has(a:is([href*="/i/broadcasts/"], [href*="/i/spaces/"]))
 
 ! ---- X: lock the swipe-through video viewer to the video you opened ----
 ! Loop the video so it never auto-advances...
-x.com##+js(set-attr, [data-testid="vss-scroll-view"] video, loop, "")
+x.com##+js(set-attr, [data-immersive-viewer] video, loop, "")
 ! ...and block swiping to other videos.
-x.com##[data-testid="vss-scroll-view"]:style(overflow: hidden !important; touch-action: none !important;)
-x.com##[data-testid="vss-scroll-view"] > div:style(overflow: hidden !important; touch-action: none !important;)
+x.com##[data-immersive-viewer] .snap-y:style(overflow: hidden !important; touch-action: none !important;)
+
+! ---- X: OLD rules, switched off. They only match X's previous web app. ----
+! x.com##[data-testid="cellInnerDiv"]:has(a[href*="/i/spaces/"])
+! x.com##[data-testid="cellInnerDiv"]:has(a[href*="/i/broadcasts/"])
+! The swipeable "LIVE" pill strip at the top of the home feed (mobile site)
+! x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label*="is hosting"])
+! x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label^="Broadcast,"])
+! x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label^="Space,"])
+! x.com##[data-testid="placementTracking"]:has(button[aria-label*="is hosting"])
+! x.com##[data-testid="placementTracking"]:has(button[aria-label^="Broadcast,"])
+! x.com##[data-testid="placementTracking"]:has(button[aria-label^="Space,"])
+! Loop the video so it never auto-advances...
+! x.com##+js(set-attr, [data-testid="vss-scroll-view"] video, loop, "")
+! ...and block swiping to other videos.
+! x.com##[data-testid="vss-scroll-view"]:style(overflow: hidden !important; touch-action: none !important;)
+! x.com##[data-testid="vss-scroll-view"] > div:style(overflow: hidden !important; touch-action: none !important;)
 
 ! ---- YouTube Shorts (m.youtube.com) ----
 m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
