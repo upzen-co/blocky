@@ -4,6 +4,12 @@
 !   the X / YouTube / Reddit / Facebook apps. No timed reveal: things stay hidden.
 !   To pause a rule, prefix it with "!".
 
+! ---- X: home feed only (posts, profiles, search and pinned lists keep working) ----
+! Hide the feed while the "For you" tab is open, so there is nothing to scroll by default.
+x.com##main:has([role="tab"][data-pinned-timeline="for-you"][aria-selected="true"]) ul:has(> li[data-index])
+! Hide the feed while the "Following" tab is open, for the same reason.
+x.com##main:has([role="tab"][data-pinned-timeline="following"][aria-selected="true"]) ul:has(> li[data-index])
+
 ! ---- X: Spaces / live (new X web app, December 2026) ----
 ! Hide the "LIVE" strip at the top of the home feed, so live broadcasts and Spaces don't pull you in.
 x.com##header[data-page-header] :is([class~="group/carousel"], [class~="group/slides"]):has(a:is([href^="/i/broadcasts/"], [href^="/i/spaces/"]))
