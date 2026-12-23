@@ -5,6 +5,11 @@
 !   To pause a rule, prefix it with "!".
 
 ! ---- X: home feed only (posts, profiles, search and pinned lists keep working) ----
+! Stop X downloading the "For you" feed.
+||api.x.com/graphql/*/HomeTimeline
+! Stop X downloading the "Following" feed.
+||api.x.com/graphql/*/HomeLatestTimeline
+! Backup for the two rules above, in case X changes those addresses:
 ! Hide the feed while the "For you" tab is open, so there is nothing to scroll by default.
 x.com##main:has([role="tab"][data-pinned-timeline="for-you"][aria-selected="true"]) ul:has(> li[data-index])
 ! Hide the feed while the "Following" tab is open, for the same reason.
@@ -23,6 +28,10 @@ x.com##+js(set-attr, [data-immersive-viewer] video, loop, "")
 x.com##[data-immersive-viewer] .snap-y:style(overflow: hidden !important; touch-action: none !important;)
 
 ! ---- X: OLD rules, switched off. They only match X's previous web app. ----
+! Stopped X downloading the "For you" feed (old address).
+! ||x.com/i/api/graphql/*/HomeTimeline
+! Stopped X downloading the "Following" feed (old address).
+! ||x.com/i/api/graphql/*/HomeLatestTimeline
 ! Hid feed items that link to a Space.
 ! x.com##[data-testid="cellInnerDiv"]:has(a[href*="/i/spaces/"])
 ! Hid feed items that link to a live broadcast.
@@ -84,12 +93,28 @@ www.reddit.com###blocking-modal
 www.reddit.com##[id*="xpromo"]
 ! Hide app-promotion parts that Reddit loads separately.
 www.reddit.com##[bundlename*="xpromo"]
-! Hide prompts that contain a "View in app" button.
-www.reddit.com##div.prompt:has(slot[name="view-in-app-button"])
+! Hide the prompts shown over single posts, such as "View in app".
+www.reddit.com##.prompt
+! Hide "View in app" buttons.
+www.reddit.com##.viewInApp
+! Hide the dark layer behind pop-ups.
+www.reddit.com##.bg-scrim
+! Hide full-page overlays that cover the post.
+www.reddit.com##.overlay
+! Hide the "scan this QR code" pop-up on NSFW posts.
+www.reddit.com###nsfw-qr-dialog
 ! Remove the blurred layer the wall puts over the page.
 www.reddit.com##body > div[style*="backdrop-filter"]
+! Same, for any layer that uses a 4px blur.
+www.reddit.com##body > [style*="blur(4px)"]
 ! Give scrolling and tapping back if the wall locked the page.
 www.reddit.com##body:style(overflow: auto !important; pointer-events: auto !important;)
+
+! ---- Reddit blurred posts (NSFW and spoilers) ----
+! Mark blurred posts as not blurred, so they show straight away.
+www.reddit.com##+js(set, HTMLElement.prototype.__blurred, false)
+! Stop Reddit finding the revealed version of a post, so it can't remove it.
+www.reddit.com##+js(trusted-suppress-native-method, Element.prototype.querySelector, '"div[slot="revealed"]"', prevent)
 
 ! ---- Facebook News Feed ----
 ! Hide the News Feed on the desktop site.
