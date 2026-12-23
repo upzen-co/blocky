@@ -27,7 +27,14 @@
       feedSetting: "xFeed",
       // "/" and "/home" are the feed; "/compose/..." is the post modal drawn over it.
       isFeedPage: (p) => /^\/(home\/?)?$|^\/compose\//.test(p),
-      feed: '[data-testid="primaryColumn"] section[role="region"]',
+      // New X web app (Dec 2026): everything under the page header except the
+      // compose box and mobile buttons, else the post list. Last: the old app.
+      // Pinned lists share /home; blocky.css keeps those visible.
+      feed: [
+        'main header[data-page-header] ~ :not(#blocky-panel, [data-media-upload-dropzone], [data-compose-fab], nav, :has([data-media-upload-dropzone], [data-compose-fab], nav))',
+        'main ul:has(> li[data-index])',
+        '[data-testid="primaryColumn"] section[role="region"]',
+      ].join(", "),
       toggles: ["xLive", "xNoAutoAdvance"],
     },
     {
@@ -146,13 +153,25 @@
   }
 
   // X's swipe-through video viewer (/<user>/status/<id>/mediaviewer) moves
-  // on to the next video when one ends. Looping means it never ends, so you
-  // only move on by swiping. Same approach as Control Panel for Twitter.
+  // on to the next video when one ends. Looping means it never ends.
+  // First selector: new X web app. Second: the old one.
+  const VIEWER = '[data-immersive-viewer] .snap-y, [data-testid="vss-scroll-view"]';
   function loopViewerVideos() {
-    for (const v of document.querySelectorAll('[data-testid="vss-scroll-view"] video')) {
+    for (const v of document.querySelectorAll("[data-immersive-viewer] video, [data-testid=\"vss-scroll-view\"] video")) {
       if (!v.loop) v.loop = true;
     }
   }
+
+  // The viewer also changes video on these keys. Typing a reply still works.
+  const VIEWER_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "j", "k"]);
+  function blockViewerKeys(e) {
+    if (!settings.xNoAutoAdvance || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!VIEWER_KEYS.has(e.key) || !document.querySelector(VIEWER)) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="slider"], [role="menu"]')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+  if (site.id === "x") window.addEventListener("keydown", blockViewerKeys, true);
 
   function render() {
     frame = null;

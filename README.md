@@ -12,7 +12,7 @@ Turn each one on or off from Blocky's toolbar button. Changes apply to open tabs
 
 | Site | Setting | Default |
 | --- | --- | --- |
-| X | Hide home feed, with the sidebar's trends and "Who to follow" (timed reveal) | On |
+| X | Hide the For you and Following feeds, with the sidebar's trends and "Who to follow" (timed reveal). Pinned lists stay visible | On |
 | X | Lock the swipe-through video viewer to the video you opened: it loops instead of auto-advancing, and swiping to other videos is blocked | Off |
 | X | Hide Spaces and live broadcasts | Off |
 | YouTube | Hide the homepage feed (timed reveal) | Off |

@@ -1,7 +1,19 @@
 /* ---- Timed feed lock (html.blocky-locked is set only on a feed page) ---- */
 
-/* X: hide the timeline and the sidebar's trends / who-to-follow.
-   The compose box and search stay usable. */
+/* X's new web app (Dec 2026). "main:not(:has(...))" means: unless a pinned list
+   is the open tab, so only For you and Following are hidden. While the tabs are
+   still loading, the feed stays hidden. */
+html.blocky-x.blocky-locked main:not(:has(header[data-page-header] [role="tab"][aria-selected="true"]:not([data-pinned-timeline="for-you"], [data-pinned-timeline="following"]))) header[data-page-header] ~ :not(#blocky-panel, [data-media-upload-dropzone], [data-compose-fab], nav, :has([data-media-upload-dropzone], [data-compose-fab], nav)),
+html.blocky-x.blocky-locked main:not(:has(header[data-page-header] [role="tab"][aria-selected="true"]:not([data-pinned-timeline="for-you"], [data-pinned-timeline="following"]))) ul:has(> li[data-index]),
+/* The "Show 32 posts" button. */
+html.blocky-x.blocky-locked main:not(:has(header[data-page-header] [role="tab"][aria-selected="true"]:not([data-pinned-timeline="for-you"], [data-pinned-timeline="following"]))) [role="status"]:has(button[aria-keyshortcuts="."]),
+/* No panel on pinned lists. */
+html.blocky-x.blocky-locked main:has(header[data-page-header] [role="tab"][aria-selected="true"]:not([data-pinned-timeline="for-you"], [data-pinned-timeline="following"])) #blocky-panel,
+/* The sidebar's trends / who-to-follow, but not search. */
+html.blocky-x.blocky-locked main + aside section:not(:has(input)),
+
+/* X's old web app, which some accounts may still get: the timeline and the
+   sidebar's trends / who-to-follow. The compose box and search stay usable. */
 html.blocky-x.blocky-locked [data-testid="primaryColumn"] section[role="region"],
 html.blocky-x.blocky-locked [data-testid="sidebarColumn"] section,
 html.blocky-x.blocky-locked [data-testid="sidebarColumn"] aside,
@@ -24,13 +36,19 @@ html.blocky-facebook.blocky-locked [role="main"] [role="feed"] {
 
 /* X: freeze the swipe-through video viewer on the video you opened (content.js
    also loops it, so it never auto-advances). */
+html.blocky-x.blocky-xNoAutoAdvance [data-immersive-viewer] .snap-y,
 html.blocky-x.blocky-xNoAutoAdvance [data-testid="vss-scroll-view"],
 html.blocky-x.blocky-xNoAutoAdvance [data-testid="vss-scroll-view"] > div {
   overflow: hidden !important;
   touch-action: none !important;
 }
 
-/* X: Spaces and live broadcasts. */
+/* X: Spaces and live broadcasts. New web app: the strip above the feed, the
+   desktop sidebar's live section, and live cards in the feed. */
+html.blocky-x.blocky-xLive header[data-page-header] :is([class~="group/carousel"], [class~="group/slides"]):has(a[href^="/i/broadcasts/"], a[href^="/i/spaces/"]),
+html.blocky-x.blocky-xLive section:has(> [data-fleetline-rows]),
+html.blocky-x.blocky-xLive li[data-index]:has(a[href*="/i/broadcasts/"], a[href*="/i/spaces/"]),
+/* Old web app. */
 html.blocky-x.blocky-xLive [data-testid="cellInnerDiv"]:has(a[href*="/i/spaces/"], a[href*="/i/broadcasts/"]),
 html.blocky-x.blocky-xLive [data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label*="is hosting"], button[aria-label^="Broadcast,"], button[aria-label^="Space,"]),
 html.blocky-x.blocky-xLive [data-testid="placementTracking"]:has(button[aria-label*="is hosting"], button[aria-label^="Broadcast,"], button[aria-label^="Space,"]),
