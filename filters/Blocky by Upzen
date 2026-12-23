@@ -14,6 +14,10 @@
 x.com##main:has([role="tab"][data-pinned-timeline="for-you"][aria-selected="true"]) ul:has(> li[data-index])
 ! Hide the feed while the "Following" tab is open, for the same reason.
 x.com##main:has([role="tab"][data-pinned-timeline="following"][aria-selected="true"]) ul:has(> li[data-index])
+! Hide the empty feed area on those two tabs, because its loading spinner never stops. Keeps the post button, compose box and bottom bar.
+x.com##main:has([role="tab"]:is([data-pinned-timeline="for-you"], [data-pinned-timeline="following"])[aria-selected="true"]) header[data-page-header] ~ :not([data-media-upload-dropzone], [data-compose-fab], nav, :has([data-media-upload-dropzone], [data-compose-fab], nav))
+! Backup for the rule above: hide the spinner itself, except in buttons and the compose box.
+x.com##main:has([role="tab"]:is([data-pinned-timeline="for-you"], [data-pinned-timeline="following"])[aria-selected="true"]) .animate-spin:not(button *, form *)
 
 ! ---- X: Spaces / live (new X web app, December 2026) ----
 ! Hide the "LIVE" strip at the top of the home feed, so live broadcasts and Spaces don't pull you in.
