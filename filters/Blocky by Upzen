@@ -18,6 +18,8 @@ x.com##main:has([role="tab"][data-pinned-timeline="following"][aria-selected="tr
 x.com##main:has([role="tab"]:is([data-pinned-timeline="for-you"], [data-pinned-timeline="following"])[aria-selected="true"]) header[data-page-header] ~ :not([data-media-upload-dropzone], [data-compose-fab], nav, :has([data-media-upload-dropzone], [data-compose-fab], nav))
 ! Backup for the rule above: hide the spinner itself, except in buttons and the compose box.
 x.com##main:has([role="tab"]:is([data-pinned-timeline="for-you"], [data-pinned-timeline="following"])[aria-selected="true"]) .animate-spin:not(button *, form *)
+! Hide the "Show 32 posts" button on those two tabs, so it can't pull you back into the feed.
+x.com##main:has([role="tab"]:is([data-pinned-timeline="for-you"], [data-pinned-timeline="following"])[aria-selected="true"]) :is([role="status"]:has(button[aria-keyshortcuts="."]), button[aria-keyshortcuts="."])
 
 ! ---- X: Spaces / live (new X web app, December 2026) ----
 ! Hide the "LIVE" strip at the top of the home feed, so live broadcasts and Spaces don't pull you in.
