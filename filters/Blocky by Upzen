@@ -5,62 +5,88 @@
 !   To pause a rule, prefix it with "!".
 
 ! ---- X: Spaces / live (new X web app, December 2026) ----
-! The "LIVE" strip at the top of the home feed
+! Hide the "LIVE" strip at the top of the home feed, so live broadcasts and Spaces don't pull you in.
 x.com##header[data-page-header] :is([class~="group/carousel"], [class~="group/slides"]):has(a:is([href^="/i/broadcasts/"], [href^="/i/spaces/"]))
-! Live cards inside the feed (also hides posts that link to a Space or broadcast)
+! Hide live cards inside the feed. Also hides ordinary posts that link to a Space or broadcast.
 x.com##li[data-index]:has(a:is([href*="/i/broadcasts/"], [href*="/i/spaces/"]))
 
 ! ---- X: lock the swipe-through video viewer to the video you opened ----
-! Loop the video so it never auto-advances...
+! Loop the open video, so it never ends and auto-advances to the next one.
 x.com##+js(set-attr, [data-immersive-viewer] video, loop, "")
-! ...and block swiping to other videos.
+! Block swiping, so the viewer stays on the video you opened.
 x.com##[data-immersive-viewer] .snap-y:style(overflow: hidden !important; touch-action: none !important;)
 
 ! ---- X: OLD rules, switched off. They only match X's previous web app. ----
+! Hid feed items that link to a Space.
 ! x.com##[data-testid="cellInnerDiv"]:has(a[href*="/i/spaces/"])
+! Hid feed items that link to a live broadcast.
 ! x.com##[data-testid="cellInnerDiv"]:has(a[href*="/i/broadcasts/"])
-! The swipeable "LIVE" pill strip at the top of the home feed (mobile site)
+! Hid the "LIVE" strip when someone was hosting.
 ! x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label*="is hosting"])
+! Hid the "LIVE" strip when it held a broadcast.
 ! x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label^="Broadcast,"])
+! Hid the "LIVE" strip when it held a Space.
 ! x.com##[data-testid="ScrollSnap-SwipeableList"]:has(button[aria-label^="Space,"])
+! Hid the box around the strip when someone was hosting, so no empty gap was left.
 ! x.com##[data-testid="placementTracking"]:has(button[aria-label*="is hosting"])
+! Same, when the strip held a broadcast.
 ! x.com##[data-testid="placementTracking"]:has(button[aria-label^="Broadcast,"])
+! Same, when the strip held a Space.
 ! x.com##[data-testid="placementTracking"]:has(button[aria-label^="Space,"])
-! Loop the video so it never auto-advances...
+! Looped the open video, so it never auto-advanced.
 ! x.com##+js(set-attr, [data-testid="vss-scroll-view"] video, loop, "")
-! ...and block swiping to other videos.
+! Blocked swiping in the video viewer.
 ! x.com##[data-testid="vss-scroll-view"]:style(overflow: hidden !important; touch-action: none !important;)
+! Blocked swiping on the viewer's inner container too.
 ! x.com##[data-testid="vss-scroll-view"] > div:style(overflow: hidden !important; touch-action: none !important;)
 
 ! ---- YouTube Shorts (m.youtube.com) ----
+! Hide the Shorts button in the bottom bar.
 m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
+! Hide rows of Shorts (older layout).
 m.youtube.com##ytm-reel-shelf-renderer
+! Hide Shorts sections in the main video grid.
 m.youtube.com##ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model)
+! Hide grid-style shelves of Shorts.
 m.youtube.com##grid-shelf-view-model:has(a[href^="/shorts/"])
+! Hide single Shorts listed among normal videos.
 m.youtube.com##ytm-video-with-context-renderer:has(a[href^="/shorts/"])
+! Hide single Shorts shown as tiles in the main video grid.
 m.youtube.com##ytm-rich-item-renderer:has(a[href^="/shorts/"])
 
 ! ---- YouTube home feed only (channel pages and search keep working) ----
+! Hide the feed only while the Home tab is selected, so there is nothing to scroll by default.
 m.youtube.com##html:has(.pivot-w2w[aria-selected="true"]) ytm-browse ytm-rich-grid-renderer
 
 ! ---- Reddit home / Popular feeds only (subreddits keep working) ----
+! Hide the feed on the Reddit home page.
 www.reddit.com##shreddit-app[routename="frontpage"] shreddit-feed
+! Hide the feed on r/popular.
 www.reddit.com##shreddit-app[routename="popular"] shreddit-feed
+! Hide the feed on r/all.
 www.reddit.com##shreddit-app[routename="all"] shreddit-feed
 
 ! ---- Reddit "Get the app to keep using Reddit" wall (mobile web) ----
 ! Adapted from uBlock Origin's annoyances-others list (GPLv3).
-! Mark the app nag as already shown today, and stop the timer that opens it.
+! Mark the app nag as already shown today, so Reddit doesn't show it again.
 www.reddit.com##+js(trusted-set-local-storage-item, xpromo-consolidation, $currentDate$)
+! Stop the 30-second timer that opens the wall.
 www.reddit.com##+js(prevent-setTimeout, '{e(n,t,r)}', 30000)
-! If it still opens: hide it and give scrolling back.
+! If the wall still opens, hide the pop-up itself.
 www.reddit.com###blocking-modal
+! Hide other app-promotion elements ("xpromo" is Reddit's name for them).
 www.reddit.com##[id*="xpromo"]
+! Hide app-promotion parts that Reddit loads separately.
 www.reddit.com##[bundlename*="xpromo"]
+! Hide prompts that contain a "View in app" button.
 www.reddit.com##div.prompt:has(slot[name="view-in-app-button"])
+! Remove the blurred layer the wall puts over the page.
 www.reddit.com##body > div[style*="backdrop-filter"]
+! Give scrolling and tapping back if the wall locked the page.
 www.reddit.com##body:style(overflow: auto !important; pointer-events: auto !important;)
 
 ! ---- Facebook News Feed ----
+! Hide the News Feed on the desktop site.
 www.facebook.com##[role="main"] [role="feed"]
+! Hide the News Feed on the mobile site.
 m.facebook.com##[role="main"] [role="feed"]
